@@ -1,0 +1,22 @@
+# Dependências e build
+node_modules/
+dist/
+dist-electron/
+release/
+coverage/
+*.tsbuildinfo
+
+# Dados locais da família — NUNCA entram no repo (nomes de filhos e
+# listas vivem só na máquina da família; é dado pessoal de criança).
+material-certo-estado.json
+material-certo-data/
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

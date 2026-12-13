@@ -1,0 +1,26 @@
+# Changelog — Material Certo
+
+## [1.0.0] — 2026-12-13
+
+### Adicionado
+- Lista de material escolar 2027 por filho (vários filhos/escolas), com
+  orçamento opcional por filho, total por filho e total geral.
+- Alerta de material de uso coletivo com base na Lei nº 12.886, de
+  26 de novembro de 2013 (§ 7º do art. 1º da Lei nº 9.870/1999): itens
+  sinalizados podem ser riscados/contestados (fora do total) ou mantidos
+  por decisão da família.
+- Teto de preço unitário por item, com sinalização quando o menor preço
+  pesquisado passa do teto.
+- Reaproveitamento do ano anterior reduzindo quantidade a comprar, com
+  economia estimada.
+- Comparação de preços entre lojas (entrada manual): total por loja,
+  cobertura, loja completa mais barata e cesta dividida com economia.
+- Importação da lista da escola colando texto; exportação CSV/JSON/resumo
+  em texto; impressão com layout limpo; reimportação do JSON de backup.
+- Aplicativo desktop Electron (100% local, IPC validado, sandbox, CSP) e
+  demonstração web no GitHub Pages com a mesma interface, família fictícia
+  e preços de exemplo rotulados.
+- CI completo: testes (unidade, fuzz, interface), lint, typecheck, build,
+  pacote Electron com teste de fumaça, npm audit, Gitleaks com trava A51,
+  TruffleHog, Semgrep, CodeQL, Trivy, Socket, dependency review, SBOM,
+  zizmor, console silencioso (A39), ZAP, Scorecard, uptime e Pages.
