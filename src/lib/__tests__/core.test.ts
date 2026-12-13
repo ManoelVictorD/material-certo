@@ -283,3 +283,31 @@ describe('importarJSON (entrada não confiável)', () => {
     );
   });
 });
+
+// --- Auditoria 13/12: regressões M5/M6/M7 ---
+
+describe('auditoria 13/12', () => {
+  it('giz de cera e esponja de pintura não são coletivos (M6)', () => {
+    expect(detectarColetivo('caixa de giz de cera 12 cores').coletivo).toBe(false);
+    expect(detectarColetivo('esponja para pintura').coletivo).toBe(false);
+    expect(detectarColetivo('giz para quadro').coletivo).toBe(true);
+  });
+  it('96 folhas é especificação, não quantidade (M7)', () => {
+    const [item] = parseListaTexto('96 folhas caderno pautado');
+    expect(item.qtd).toBe(1);
+    expect(item.nome).toContain('96 folhas');
+  });
+  it('CSV neutraliza fórmula com espaço antes (M7)', () => {
+    expect(celulaCSV(' =2+5+cmd').startsWith("'")).toBe(true);
+  });
+  it('ids duplicados são rejeitados na importação (M5)', () => {
+    const estado = {
+      versao: 1,
+      filhos: [
+        { id: 'dup', nome: 'A', escola: '', serie: '', orcamentoCentavos: null, itens: [] },
+        { id: 'dup', nome: 'B', escola: '', serie: '', orcamentoCentavos: null, itens: [] },
+      ],
+    };
+    expect(importarJSON(JSON.stringify(estado))).toBeNull();
+  });
+});

@@ -7,7 +7,8 @@
 // requisição de rede é feita pelo app.
 
 import { app, BrowserWindow, ipcMain, session, shell } from 'electron';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { estadoSchema } from '../src/lib/validate';
 
@@ -39,10 +40,16 @@ function criarJanela(): void {
   // Nunca navegar para fora nem abrir janela nova a partir do renderer.
   janela.webContents.on('will-navigate', (evento) => evento.preventDefault());
   janela.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith('https://github.com/ManoelVictorD/material-certo') ||
-      url.startsWith('https://www.lexml.gov.br/urn/urn:lex:br:federal:lei:2013-11-26;12886')) {
-      void shell.openExternal(url);
-    }
+    // Parse de URL com host+path exatos (prefixo de string não basta).
+    try {
+      const u = new URL(url);
+      const permitido =
+        (u.protocol === 'https:' && u.hostname === 'github.com' &&
+          u.pathname.startsWith('/ManoelVictorD/material-certo')) ||
+        (u.protocol === 'https:' && u.hostname === 'www.lexml.gov.br' &&
+          u.pathname === '/urn/urn:lex:br:federal:lei:2013-11-26;12886');
+      if (permitido) void shell.openExternal(u.toString());
+    } catch { /* URL inválida: nega */ }
     return { action: 'deny' };
   });
 
@@ -50,6 +57,8 @@ function criarJanela(): void {
 }
 
 app.whenReady().then(() => {
+  // Nenhuma permissão de dispositivo/mídia é concedida ao renderer.
+  session.defaultSession.setPermissionRequestHandler((_wc, _permissao, callback) => callback(false));
   // CSP também por header na sessão do desktop (defesa em profundidade;
   // a meta CSP do index.html continua valendo na demo web).
   session.defaultSession.webRequest.onHeadersReceived((detalhes, callback) => {
@@ -65,7 +74,8 @@ app.whenReady().then(() => {
     });
   });
 
-  ipcMain.handle('estado:carregar', () => {
+  ipcMain.handle('estado:carregar', (evento) => {
+    if (!evento.senderFrame?.url.startsWith('file://')) return null;
     const caminho = caminhoEstado();
     if (!existsSync(caminho)) return null;
     try {
@@ -78,16 +88,24 @@ app.whenReady().then(() => {
     }
   });
 
-  ipcMain.handle('estado:salvar', (_evento, estado: unknown) => {
+  ipcMain.handle('estado:salvar', (evento, estado: unknown) => {
+    if (!evento.senderFrame?.url.startsWith('file://')) return false;
     const parsed = estadoSchema.safeParse(estado);
     if (!parsed.success) return false;
     const conteudo = JSON.stringify(parsed.data);
     if (conteudo.length > LIMITE_ESTADO_BYTES) return false;
     const caminho = caminhoEstado();
-    const temporario = `${caminho}.tmp`;
-    writeFileSync(temporario, conteudo, { encoding: 'utf-8', mode: 0o600 });
-    renameSync(temporario, caminho); // escrita atômica: nunca arquivo pela metade
-    return true;
+    // Temporário com nome aleatório e flag wx (O_EXCL): symlink
+    // plantado no caminho previsível não é seguido.
+    const temporario = `${caminho}.${randomBytes(8).toString('hex')}.tmp`;
+    try {
+      writeFileSync(temporario, conteudo, { encoding: 'utf-8', mode: 0o600, flag: 'wx' });
+      renameSync(temporario, caminho); // escrita atômica
+      return true;
+    } catch {
+      try { rmSync(temporario, { force: true }); } catch { /* já era */ }
+      return false;
+    }
   });
 
   ipcMain.handle('app:info', () => ({

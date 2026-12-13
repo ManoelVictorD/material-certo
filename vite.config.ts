@@ -14,6 +14,7 @@ export default defineConfig({
     sourcemap: false,
   },
   server: {
+    host: '127.0.0.1', // A52: dev server nunca exposto à rede
     port: 5173,
     strictPort: true,
   },

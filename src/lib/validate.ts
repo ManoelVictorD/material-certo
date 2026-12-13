@@ -1,4 +1,4 @@
-// Validação de estado (Zod) — usada no renderer (importação/localStorage)
+// Validação de estado (Zod) — usada no renderer (importação) 
 // e no processo main do Electron (nunca se confia no renderer, D2).
 import { z } from 'zod';
 import { LIMITES } from './core';
@@ -30,10 +30,29 @@ export const filhoSchema = z.object({
   itens: z.array(itemSchema).max(LIMITES.itensPorFilho),
 });
 
-export const estadoSchema = z.object({
-  versao: z.literal(1),
-  filhos: z.array(filhoSchema).max(LIMITES.filhos),
-});
+export const estadoSchema = z
+  .object({
+    versao: z.literal(1),
+    filhos: z.array(filhoSchema).max(LIMITES.filhos),
+  })
+  .superRefine((estado, ctx) => {
+    // Ids duplicados quebram comparação entre lojas (Set de item.id),
+    // React key e atualização por id — rejeita na importação e no IPC.
+    const filhosVistos = new Set<string>();
+    const itensVistos = new Set<string>();
+    for (const filho of estado.filhos) {
+      if (filhosVistos.has(filho.id)) {
+        ctx.addIssue({ code: 'custom', message: 'id de filho duplicado' });
+      }
+      filhosVistos.add(filho.id);
+      for (const item of filho.itens) {
+        if (itensVistos.has(item.id)) {
+          ctx.addIssue({ code: 'custom', message: 'id de item duplicado' });
+        }
+        itensVistos.add(item.id);
+      }
+    }
+  });
 
 /** Importa JSON exportado (texto não confiável) com limite de tamanho. */
 export function importarJSON(texto: string) {

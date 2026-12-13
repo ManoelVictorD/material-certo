@@ -22,7 +22,7 @@ mesmo canal.
   sem biometria.** Use apelido se preferir — o app não precisa do nome real.
 - No desktop, o estado fica num arquivo JSON na pasta de dados do usuário
   (permissão 0600, escrita atômica, validado por schema no processo main).
-  Na demonstração web, fica no `localStorage` do navegador.
+  Na versão web, nada é gravado no navegador (o `localStorage` da origem do GitHub Pages é compartilhado entre sites): estado só em memória, com exportar/importar JSON.
 - Quem tem acesso à conta do sistema operacional tem acesso aos dados —
   proteja o aparelho da família como protegeria a lista em papel.
 

@@ -6,6 +6,7 @@ import {
   detectarColetivo,
   exportarCSV,
   formatarBRL,
+  LIMITES,
   menorPreco,
   novoId,
   parseListaTexto,
@@ -63,13 +64,15 @@ export default function App() {
         if (window.materialCerto) {
           const bruto = await window.materialCerto.carregarEstado();
           const parsed = estadoSchema.safeParse(bruto);
-          if (vivo && parsed.success && parsed.data.filhos.length > 0) setEstado(parsed.data);
+          // Estado salvo vazio (filhos: []) é válido: demo só quando
+          // não há nada salvo — apagar todos não ressuscita a demo.
+          if (vivo && parsed.success) setEstado(parsed.data);
         } else {
-          const bruto = localStorage.getItem(CHAVE_LOCAL);
-          if (bruto) {
-            const parsed = estadoSchema.safeParse(JSON.parse(bruto));
-            if (vivo && parsed.success && parsed.data.filhos.length > 0) setEstado(parsed.data);
-          }
+          // Web NÃO persiste dado real: o localStorage da origem do
+          // GitHub Pages é compartilhado com todos os sites da conta.
+          // Apaga a chave legada de versões anteriores e segue só em
+          // memória (exportar/importar JSON continuam disponíveis).
+          try { localStorage.removeItem(CHAVE_LOCAL); } catch { /* sem storage */ }
         }
       } catch {
         // estado corrompido: mantém a demonstração, sem quebrar a tela
@@ -85,14 +88,12 @@ export default function App() {
   useEffect(() => {
     if (!carregado) return;
     if (window.materialCerto) {
-      void window.materialCerto.salvarEstado(estado);
-    } else {
-      try {
-        localStorage.setItem(CHAVE_LOCAL, JSON.stringify(estado));
-      } catch {
-        // armazenamento cheio/indisponível: app segue em memória
-      }
+      // M4: retorno tratado — falha ao salvar avisa, nunca em silêncio.
+      void window.materialCerto.salvarEstado(estado).then((ok) => {
+        if (!ok) setAviso('Não consegui salvar nesta máquina. Exporte o JSON para não perder os dados.');
+      }).catch(() => setAviso('Não consegui salvar nesta máquina. Exporte o JSON para não perder os dados.'));
     }
+    // Na web nada é gravado (ver carregamento): estado só em memória.
   }, [estado, carregado]);
 
   const filho = estado.filhos.find((f) => f.id === filhoAtivo) ?? estado.filhos[0];
@@ -107,6 +108,10 @@ export default function App() {
   }
 
   function adicionarFilho() {
+    if (estado.filhos.length >= LIMITES.filhos) {
+      setAviso(`Limite de ${LIMITES.filhos} filhos atingido.`);
+      return;
+    }
     if (!novoFilho.nome.trim()) {
       setAviso('Informe o nome ou apelido do filho.');
       return;
@@ -126,6 +131,10 @@ export default function App() {
   }
 
   function adicionarItem() {
+    if (filho && filho.itens.length >= LIMITES.itensPorFilho) {
+      setAviso(`Limite de ${LIMITES.itensPorFilho} itens por filho atingido.`);
+      return;
+    }
     if (!filho || !novoItem.nome.trim()) {
       setAviso('Informe o nome do item.');
       return;
@@ -171,11 +180,13 @@ export default function App() {
       precos: [],
       manterMesmoColetivo: false,
     }));
-    atualizarFilho(filho.id, (f) => ({ ...f, itens: [...f.itens, ...itens] }));
+    const espaco = Math.max(0, LIMITES.itensPorFilho - filho.itens.length);
+    const aceitos = itens.slice(0, espaco);
+    atualizarFilho(filho.id, (f) => ({ ...f, itens: [...f.itens, ...aceitos] }));
     setListaColada('');
-    const coletivos = itens.filter((i) => detectarColetivo(i.nome).coletivo).length;
+    const coletivos = aceitos.filter((i) => detectarColetivo(i.nome).coletivo).length;
     setAviso(
-      `${itens.length} item(ns) importado(s) para ${filho.nome}` +
+      `${aceitos.length} item(ns) importado(s) para ${filho.nome}` +
         (coletivos > 0 ? ` — ${coletivos} sinalizado(s) como possível uso coletivo.` : '.'),
     );
   }
@@ -187,6 +198,7 @@ export default function App() {
       setAviso('Arquivo inválido: esperado o JSON exportado pelo Material Certo.');
       return;
     }
+    if (!window.confirm('Importar substitui TODOS os dados atuais. Exporte o JSON antes se quiser guardar. Continuar?')) return;
     setEstado(importado);
     setFilhoAtivo(importado.filhos[0]?.id ?? '');
     setAviso('Dados importados do arquivo (tudo continua só nesta máquina).');
@@ -312,6 +324,7 @@ export default function App() {
                 type="button"
                 className="perigo"
                 onClick={() => {
+                  if (!window.confirm(`Remover ${filho.nome} e toda a lista dele desta máquina?`)) return;
                   setEstado((e) => ({ ...e, filhos: e.filhos.filter((f) => f.id !== filho.id) }));
                   setFilhoAtivo('');
                   setAviso(`Filho ${filho.nome} removido desta máquina.`);
@@ -325,7 +338,7 @@ export default function App() {
           <section className="painel nao-imprimir" aria-label="Adicionar item">
             <h2>Adicionar item</h2>
             <div className="linha-form">
-              <label className="cresce">Item<input value={novoItem.nome} onChange={(e) => setNovoItem({ ...novoItem, nome: e.target.value })} placeholder="Ex.: Caderno pautado 96 folhas" /></label>
+              <label className="cresce">Item<input maxLength={LIMITES.nome} value={novoItem.nome} onChange={(e) => setNovoItem({ ...novoItem, nome: e.target.value })} placeholder="Ex.: Caderno pautado 96 folhas" /></label>
               <label>Qtd<input type="number" min="1" max="999" value={novoItem.qtd} onChange={(e) => setNovoItem({ ...novoItem, qtd: e.target.value })} /></label>
               <label>Teto unitário (R$)<input value={novoItem.teto} onChange={(e) => setNovoItem({ ...novoItem, teto: e.target.value })} placeholder="Ex.: 18,00" /></label>
               <button type="button" className="primario" onClick={adicionarItem}>Adicionar item</button>
@@ -429,6 +442,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => {
+              if (!window.confirm('Restaurar a demonstração apaga os dados reais desta máquina. Continuar?')) return;
               setEstado(estadoDemo());
               setFilhoAtivo('');
               setAviso('Demonstração restaurada (família e preços de exemplo).');
@@ -439,7 +453,8 @@ export default function App() {
         </div>
         <p className="nota">
           Privacidade: sem conta, sem nuvem, sem analytics. No desktop os dados ficam num arquivo
-          local; na demo web, no armazenamento do seu navegador. Preços são sempre entrada sua —
+          local; na web nada fica salvo no navegador (exporte o JSON ou use o app desktop).
+          Preços são sempre entrada sua —
           os da demonstração são exemplos rotulados.
         </p>
       </section>

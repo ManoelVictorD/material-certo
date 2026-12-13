@@ -91,14 +91,17 @@ const TERMOS_COLETIVOS: ReadonlyArray<{ termo: string; categoria: string }> = [
   { termo: 'detergente', categoria: 'limpeza da instituição' },
   { termo: 'desinfetante', categoria: 'limpeza da instituição' },
   { termo: 'agua sanitaria', categoria: 'limpeza da instituição' },
-  { termo: 'esponja', categoria: 'limpeza da instituição' },
+  { termo: 'esponja de limpeza', categoria: 'limpeza da instituição' },
+  { termo: 'esponja de aco', categoria: 'limpeza da instituição' },
   { termo: 'flanela', categoria: 'limpeza da instituição' },
   { termo: 'saco de lixo', categoria: 'limpeza da instituição' },
   { termo: 'sacos de lixo', categoria: 'limpeza da instituição' },
   { termo: 'sabonete', categoria: 'higiene da instituição' },
   { termo: 'alcool gel', categoria: 'higiene da instituição' },
   { termo: 'algodao', categoria: 'higiene/uso comum' },
-  { termo: 'giz', categoria: 'material do professor/instituição' },
+  { termo: 'giz para quadro', categoria: 'material do professor/instituição' },
+  { termo: 'giz de quadro', categoria: 'material do professor/instituição' },
+  { termo: 'caixa de giz branco', categoria: 'material do professor/instituição' },
   { termo: 'caneta para quadro', categoria: 'material do professor/instituição' },
   { termo: 'caneta quadro branco', categoria: 'material do professor/instituição' },
   { termo: 'marcador de quadro', categoria: 'material do professor/instituição' },
@@ -125,9 +128,19 @@ export interface AlertaColetivo {
   categoria: string | null;
 }
 
+// Itens individuais clássicos que citam termo coletivo sem ser coletivo.
+const EXCLUSOES_INDIVIDUAIS = [
+  'giz de cera', 'esponja para pintura', 'esponja de pintura',
+  'algodao para arte', 'algodao colorido',
+];
+
 /** Sinaliza item que PARECE de uso coletivo (Lei 12.886/2013). */
 export function detectarColetivo(nome: string): AlertaColetivo {
   const n = ` ${normalizar(nome)} `;
+  // Item individual clássico nunca é coletivo, mesmo citando o termo.
+  if (EXCLUSOES_INDIVIDUAIS.some((e) => n.includes(` ${e} `) || n.includes(` ${e}`))) {
+    return { coletivo: false, termo: null, categoria: null };
+  }
   for (const { termo, categoria } of TERMOS_COLETIVOS) {
     if (n.includes(` ${termo} `) || n.includes(` ${termo}s `)) {
       return { coletivo: true, termo, categoria };
@@ -333,7 +346,7 @@ export function comparacaoLojas(estado: Estado): {
     // Uma loja pode aparecer repetida no item: vale o menor preço dela.
     const menorDaLoja = new Map<string, number>();
     for (const p of item.precos) {
-      const chave = normalizar(p.loja);
+      const chave = normalizar(p.loja) || `loja:${p.loja.trim().toLowerCase()}`;
       const atual = menorDaLoja.get(chave);
       if (atual === undefined || p.precoCentavos < atual) menorDaLoja.set(chave, p.precoCentavos);
     }
@@ -350,7 +363,7 @@ export function comparacaoLojas(estado: Estado): {
         estado.filhos
           .flatMap((f) => f.itens)
           .flatMap((i) => i.precos)
-          .find((p) => normalizar(p.loja) === chave)?.loja ?? chave,
+          .find((p) => (normalizar(p.loja) || `loja:${p.loja.trim().toLowerCase()}`) === chave)?.loja ?? chave,
       totalCentavos: r.total,
       itensPrecificados: r.cobertos.size,
       itensFaltantes: itensComprar.length - r.cobertos.size,
@@ -391,7 +404,10 @@ export function parseListaTexto(texto: string): ItemImportado[] {
     let qtd = 1;
     const prefixo = linha.match(/^(\d{1,3})\s*(?:x|un\.?|unidades?|pçs?|pcs?)?\s*[-–—:]?\s+(.+)$/i);
     const sufixo = linha.match(/^(.+?)\s*[-–—:]\s*(\d{1,3})\s*(?:x|un\.?|unidades?)?$/i);
-    if (prefixo) {
+    if (prefixo && /^(folhas?|paginas?|p[aá]gs?|g|kg|ml|l|cm|mm)\b/i.test(prefixo[2])) {
+      // "96 folhas caderno" é especificação do caderno, não 96 cadernos.
+      qtd = 1;
+    } else if (prefixo) {
       qtd = Number(prefixo[1]);
       linha = prefixo[2].trim();
     } else if (sufixo) {
@@ -411,7 +427,7 @@ export function parseListaTexto(texto: string): ItemImportado[] {
 /** Escapa célula CSV e neutraliza injeção de fórmula (=, +, -, @). */
 export function celulaCSV(valor: string): string {
   let v = String(valor ?? '');
-  if (/^[=+\-@\t\r]/.test(v)) v = `'${v}`;
+  if (/^[=+\-@\t\r|]/.test(v.trimStart())) v = `'${v}`;
   if (/[";\n\r]/.test(v)) v = `"${v.replace(/"/g, '""')}"`;
   return v;
 }
