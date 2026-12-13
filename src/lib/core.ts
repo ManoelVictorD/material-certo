@@ -102,6 +102,7 @@ const TERMOS_COLETIVOS: ReadonlyArray<{ termo: string; categoria: string }> = [
   { termo: 'giz para quadro', categoria: 'material do professor/instituição' },
   { termo: 'giz de quadro', categoria: 'material do professor/instituição' },
   { termo: 'caixa de giz branco', categoria: 'material do professor/instituição' },
+  { termo: 'giz branco', categoria: 'material do professor/instituição' },
   { termo: 'caneta para quadro', categoria: 'material do professor/instituição' },
   { termo: 'caneta quadro branco', categoria: 'material do professor/instituição' },
   { termo: 'marcador de quadro', categoria: 'material do professor/instituição' },
@@ -404,8 +405,9 @@ export function parseListaTexto(texto: string): ItemImportado[] {
     let qtd = 1;
     const prefixo = linha.match(/^(\d{1,3})\s*(?:x|un\.?|unidades?|pçs?|pcs?)?\s*[-–—:]?\s+(.+)$/i);
     const sufixo = linha.match(/^(.+?)\s*[-–—:]\s*(\d{1,3})\s*(?:x|un\.?|unidades?)?$/i);
-    if (prefixo && /^(folhas?|paginas?|p[aá]gs?|g|kg|ml|l|cm|mm)\b/i.test(prefixo[2])) {
+    if (prefixo && /^(folhas?|paginas?|p[aá]gs?|kg|ml|cm|mm|g|l)(?=\s|$)/i.test(prefixo[2])) {
       // "96 folhas caderno" é especificação do caderno, não 96 cadernos.
+      // (?=\s|$) e não \b: \b é ASCII e casava o "l" de "lápis" (auditoria 13/12).
       qtd = 1;
     } else if (prefixo) {
       qtd = Number(prefixo[1]);
