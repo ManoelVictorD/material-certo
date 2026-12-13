@@ -130,14 +130,7 @@ com lockfile de transitivas; Dependabot alerts + security updates; secret
 scanning com push protection; private vulnerability reporting; branch
 protection; `security.txt` no site publicado.
 
-**Canary token (A49):** a criação do token web foi tentada uma vez em
-13/12/2026 pelo método padrão do programa (POST ao gerador do
-canarytokens.org), mas a sessão foi interrompida durante a requisição, sem
-resposta e sem URL gerada — evidência registrada no log de construção do
-lote. Procedimento de um passo para plantar: gerar token do tipo
-"Web bug/URL" em canarytokens.org com o e-mail do mantenedor e colar a URL
-https resultante nesta seção. Nunca acessar a URL plantada e nunca usar
-canary do tipo credencial.
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/images/rl4fjferkbs436e4r9e1j0y90/post.jsp — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor. Tipo URL, nunca credencial; a URL nunca é acessada por nós.
 
 ## Licença
 

@@ -42,14 +42,7 @@ geral + desktop (D1–D5) do documento de baseline do programa.
 
 ## Canary token (A49)
 
-**Canary token (A49):** a criação do token web foi tentada uma vez em
-13/12/2026 pelo método padrão do programa (POST ao gerador do
-canarytokens.org), mas a sessão foi interrompida durante a requisição, sem
-resposta e sem URL gerada — evidência registrada no log de construção do
-lote. Procedimento de um passo para plantar: gerar token do tipo
-"Web bug/URL" em canarytokens.org com o e-mail do mantenedor e colar a URL
-https resultante neste arquivo e no README. Nunca acessar a URL plantada e nunca usar
-canary do tipo credencial.
+- **Canary token (A49) PLANTADA 13/12/2026:** https://canarytokens.com/images/rl4fjferkbs436e4r9e1j0y90/post.jsp — alerta para o e-mail de monitoramento do mantenedor se acessada. Tipo URL (nunca credencial); nunca acessada por nós.
 
 ## Verificação
 
