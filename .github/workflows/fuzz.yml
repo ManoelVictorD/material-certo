@@ -1,0 +1,46 @@
+# Fuzz dedicado (baseline A46, auditoria 14/12/2026): property tests
+# com muito mais execuções que a suíte comum + replay do corpus de
+# seeds em fuzz/corpus/. Corrida curta; contraexemplo reprova o job
+# (Vitest sai com código != 0 e o caso mínimo vai para o log).
+# Actions fixadas por SHA (mesmos do ci.yml, registrados no
+# .github/workflows/actions.lock).
+name: Fuzz (A46)
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Semanal (segunda 06:17 UTC): pega regressão de parser mesmo sem push.
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fuzz:
+    name: property tests + corpus (corrida curta)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24.24.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Fuzz (20.000 execuções por propriedade + corpus)
+        env:
+          FUZZ_RUNS: '20000'
+        run: npm run test:fuzz

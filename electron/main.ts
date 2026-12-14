@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { estadoSchema } from '../src/lib/validate';
+import { isTrustedIpcSender } from '../src/lib/ipcGuard';
 
 const LIMITE_ESTADO_BYTES = 64 * 1024 * 1024;
 
@@ -19,6 +20,11 @@ function caminhoEstado(): string {
   mkdirSync(dir, { recursive: true });
   return join(dir, 'material-certo-estado.json');
 }
+
+// Janela principal: o IPC só aceita o webContents dela, no frame
+// principal, na origem do app (src/lib/ipcGuard.ts — padrão forte
+// sender+frame+origem, auditoria 14/12).
+let janelaPrincipal: BrowserWindow | null = null;
 
 function criarJanela(): void {
   const janela = new BrowserWindow({
@@ -53,7 +59,15 @@ function criarJanela(): void {
     return { action: 'deny' };
   });
 
+  janelaPrincipal = janela;
+  janela.on('closed', () => {
+    if (janelaPrincipal === janela) janelaPrincipal = null;
+  });
   void janela.loadFile(join(__dirname, '..', '..', 'dist', 'index.html'));
+}
+
+function remetenteConfiavel(evento: Electron.IpcMainInvokeEvent): boolean {
+  return isTrustedIpcSender(evento, janelaPrincipal?.webContents ?? null);
 }
 
 app.whenReady().then(() => {
@@ -75,7 +89,7 @@ app.whenReady().then(() => {
   });
 
   ipcMain.handle('estado:carregar', (evento) => {
-    if (!evento.senderFrame?.url.startsWith('file://')) return null;
+    if (!remetenteConfiavel(evento)) return null;
     const caminho = caminhoEstado();
     if (!existsSync(caminho)) return null;
     try {
@@ -89,7 +103,7 @@ app.whenReady().then(() => {
   });
 
   ipcMain.handle('estado:salvar', (evento, estado: unknown) => {
-    if (!evento.senderFrame?.url.startsWith('file://')) return false;
+    if (!remetenteConfiavel(evento)) return false;
     const parsed = estadoSchema.safeParse(estado);
     if (!parsed.success) return false;
     const conteudo = JSON.stringify(parsed.data);
@@ -108,10 +122,13 @@ app.whenReady().then(() => {
     }
   });
 
-  ipcMain.handle('app:info', () => ({
-    version: app.getVersion(),
-    platform: process.platform,
-  }));
+  ipcMain.handle('app:info', (evento) => {
+    if (!remetenteConfiavel(evento)) return null;
+    return {
+      version: app.getVersion(),
+      platform: process.platform,
+    };
+  });
 
   criarJanela();
 

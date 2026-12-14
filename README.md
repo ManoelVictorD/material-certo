@@ -81,6 +81,7 @@ diretamente e o app não faz nenhuma requisição de rede.
 npm ci
 npm run dev        # Vite em http://127.0.0.1:5173
 npm test           # Vitest (unidade, fuzz e interface)
+npm run test:fuzz  # fuzz dedicado A46: corpus + 5.000 execuções/propriedade
 npm run lint       # ESLint
 npm run typecheck  # TypeScript strict
 npm run build      # Electron (tsc) + Vite
@@ -116,7 +117,7 @@ docs/           arquitetura, resposta a incidente, teste adversário
 
 Dinheiro é sempre centavos inteiros. Entradas não confiáveis (lista colada,
 JSON importado, preço digitado) têm limites de tamanho/quantidade e fuzz
-nos testes. A demo web tem CSP restritiva com `connect-src 'none'` e o CI
+dedicado (`fuzz/` com corpus de seeds, workflow em push + agendado). A demo web tem CSP restritiva com `connect-src 'none'` e o CI
 falha se houver qualquer mensagem no console ou requisição externa.
 
 ## Segurança
@@ -135,3 +136,6 @@ protection; `security.txt` no site publicado.
 ## Licença
 
 MIT — veja [LICENSE](LICENSE).
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).

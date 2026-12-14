@@ -18,9 +18,9 @@ geral + desktop (D1–D5) do documento de baseline do programa.
 
 | Ameaça | Controle |
 |---|---|
-| Lista colada / JSON importado com payload (XSS, valores absurdos) | React escapa por padrão (sem `dangerouslySetInnerHTML`); schema Zod com limites (filhos, itens, quantidades, centavos); fuzz em `parseListaTexto`, `parsePreco` e `importarJSON` |
+| Lista colada / JSON importado com payload (XSS, valores absurdos) | React escapa por padrão (sem `dangerouslySetInnerHTML`); schema Zod com limites (filhos, itens, quantidades, centavos); fuzz dedicado A46 (`fuzz/` + corpus de seeds + workflow `fuzz.yml` em push/agendado) sobre `parseListaTexto`, `parsePreco`, `importarJSON` e CSV |
 | CSV exportado com injeção de fórmula (`=`, `+`, `-`, `@`) | `celulaCSV` prefixa `'` e escapa separadores/aspas; teste dedicado |
-| Renderer comprometido tentando ler disco/rede | Electron: `contextIsolation`, `sandbox`, `nodeIntegration: false`, IPC mínimo (carregar/salvar/info) revalidado com Zod no main, CSP por header + meta, `connect-src 'none'`, navegação externa negada (só GitHub do projeto e texto da lei no LexML) |
+| Renderer comprometido tentando ler disco/rede | Electron: `contextIsolation`, `sandbox`, `nodeIntegration: false`, IPC mínimo (carregar/salvar/info) com guarda sender+frame principal+origem exata (`src/lib/ipcGuard.ts`, inclusive `app:info`) e revalidado com Zod no main, CSP por header + meta, `connect-src 'none'`, navegação externa negada (só GitHub do projeto e texto da lei no LexML) |
 | Vazamento para nuvem/analytics | Nenhuma requisição de rede no app; CI `console-check` falha se houver requisição externa ou qualquer mensagem no console (A39) |
 | Estado local corrompido/adulterado | Validação por schema na leitura (main e renderer); escrita atômica (tmp + rename, 0600); estado inválido cai para a demonstração sem quebrar |
 | Preço/total errado por float | Dinheiro sempre em centavos inteiros; parse de preço com fuzz ida-e-volta |
@@ -46,7 +46,7 @@ geral + desktop (D1–D5) do documento de baseline do programa.
 
 ## Verificação
 
-CI em todo push: lint, typecheck, testes (unidade + fuzz + interface),
+CI em todo push: lint, typecheck, testes (unidade + fuzz + interface) e workflow dedicado de fuzz A46 (push + agendado, corpus em `fuzz/corpus/`),
 build, pacote Electron com teste de fumaça do AppImage, auditorias e
 console silencioso. Verificação ao vivo pós-publicação: repositório
 público, CI verde no HEAD, Pages 200 com conteúdo real e console com
@@ -102,7 +102,7 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 26 | Desktop auto-update/segredo binário | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 27 | Insider/offboarding | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 28 | Físico: tela/dispositivo | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 29 | Privacidade/LGPD/RIPD | N/A | superfície inexistente neste repo (auth/backend/dados) — nunca por improbabilidade |
+| 29 | Privacidade/LGPD/RIPD | aplicável | estado local tem nome/escola/série de criança (dado pessoal): 100% local, sem rede/conta, arquivo 0600 com escrita atômica, demo web sem persistir dado real; risco residual = acesso físico/OS registrado acima |
 | 30 | Webhook replay/pagamento | N/A | superfície inexistente neste repo (pagamento) — nunca por improbabilidade |
 | 31 | Race/TOCTOU | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
 | 32 | DNS takeover/email spoof | aplicável | controles da baseline + evidência em CI (ver acima) |

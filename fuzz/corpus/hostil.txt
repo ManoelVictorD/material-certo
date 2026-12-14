@@ -1,0 +1,7 @@
+=2+2
++SUM(A1:A10)
+@formula
+<script>alert(1)</script>
+"; DROP TABLE filhos; --
+../../etc/passwd
+{{constructor.constructor('return process')()}}

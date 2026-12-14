@@ -1,0 +1,1 @@
+{"versao":1,"filhos":[{"id":"f1","nome":"","escola":"","serie":"","orcamentoCentavos":-1,"itens":[{"id":"i1","nome":"X","qtd":99999,"reaproveitados":0,"tetoCentavos":null,"status":"comprar","precos":[],"manterMesmoColetivo":false},{"id":"i1","nome":"Duplicado","qtd":1,"reaproveitados":0,"tetoCentavos":null,"status":"comprar","precos":[],"manterMesmoColetivo":false}]}]}

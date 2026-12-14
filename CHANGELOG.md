@@ -1,5 +1,16 @@
 # Changelog — Material Certo
 
+## [Unreleased]
+
+### Corrigido
+- Fuzz dedicado A46 (auditoria 14/12/2026): `fuzz/` com corpus de
+  seeds e workflow próprio (push + agendado, corrida curta, falha em
+  contraexemplo) rodando os property tests com muito mais execuções;
+  workflow registrado no `actions.lock` com os SHAs já usados no CI.
+- IPC desktop no padrão forte sender + frame principal + origem
+  exata nos três handlers (inclusive `app:info`), com testes de
+  regressão (`src/lib/ipcGuard.ts`).
+
 ## [1.0.0] — 2026-12-13
 
 ### Adicionado

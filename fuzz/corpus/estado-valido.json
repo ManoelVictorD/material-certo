@@ -1,0 +1,1 @@
+{"versao":1,"filhos":[{"id":"f1","nome":"Filho Exemplo","escola":"Escola Exemplo","serie":"3º ano","orcamentoCentavos":30000,"itens":[{"id":"i1","nome":"Caderno pautado","qtd":2,"reaproveitados":0,"tetoCentavos":2500,"status":"comprar","precos":[{"loja":"Loja A","precoCentavos":1890}],"manterMesmoColetivo":false}]}]}
