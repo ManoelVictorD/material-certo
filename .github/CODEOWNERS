@@ -1,3 +1,10 @@
 # Workflows e configuração de segurança exigem revisão do mantenedor (A34).
 .github/workflows/ @ManoelVictorD
 .gitleaks.toml @ManoelVictorD
+
+# Config de agente/IDE é superfície de ataque (baseline A70):
+# qualquer plantio nestas pastas passa pelo dono do repositório.
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD

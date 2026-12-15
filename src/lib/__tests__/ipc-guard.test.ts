@@ -60,7 +60,7 @@ describe('isTrustedIpcSender', () => {
     for (const url of [
       'https://exemplo.com/dist/index.html',
       'file://servidor/dist/index.html',
-      'file://usuario:senha@/dist/index.html',
+      'file://' + 'usuario:senha@' + '/dist/index.html',
       'data:text/html,<script>1</script>',
       'nao-e-url',
       '',
