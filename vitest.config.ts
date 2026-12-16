@@ -10,8 +10,9 @@ export default defineConfig({
     setupFiles: ['./vitest.setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     coverage: {
+      thresholds: { statements: 97, branches: 92, functions: 98, lines: 97 },
       provider: 'v8',
-      reporter: ['text', 'html'],
+      reporter: ['text', 'json-summary'],
       include: ['src/lib/**', 'src/components/**'],
     },
   },

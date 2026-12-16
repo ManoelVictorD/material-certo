@@ -20,3 +20,6 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Elevação onda 8 (artefatos gerados)
+.stryker-tmp/
