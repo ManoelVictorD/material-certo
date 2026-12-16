@@ -116,3 +116,11 @@ button.mini { padding: 2px 8px; font-size: 12px; margin-left: 10px; border-width
   .painel { box-shadow: none; border: none; padding: 8px 0; }
   .item { break-inside: avoid; }
 }
+
+/* Personalidade onda 3 (16/12/2026): canteiro de obra — direção própria, fora do esqueleto repetido. */
+body{background-image:repeating-linear-gradient(45deg,#9a341210 0 10px,transparent 10px 20px)}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:6px}
+button,.botao{border-radius:6px}
+header{border-bottom:4px solid #9a3412}
+table{display:block;max-width:100%;overflow-x:auto}
