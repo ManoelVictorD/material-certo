@@ -51,6 +51,7 @@ export default function App() {
   const [carregado, setCarregado] = useState(false);
   const [filhoAtivo, setFilhoAtivo] = useState<string>('');
   const [aviso, setAviso] = useState('');
+  const [erro, setErro] = useState('');
   const [busca, setBusca] = useState('');
   const [novoFilho, setNovoFilho] = useState({ nome: '', escola: '', serie: '2027' });
   const [novoItem, setNovoItem] = useState({ nome: '', qtd: '1', teto: '' });
@@ -90,8 +91,8 @@ export default function App() {
     if (window.materialCerto) {
       // M4: retorno tratado — falha ao salvar avisa, nunca em silêncio.
       void window.materialCerto.salvarEstado(estado).then((ok) => {
-        if (!ok) setAviso('Não consegui salvar nesta máquina. Exporte o JSON para não perder os dados.');
-      }).catch(() => setAviso('Não consegui salvar nesta máquina. Exporte o JSON para não perder os dados.'));
+        if (!ok) setErro('Erro ao salvar nesta máquina. Exporte o JSON para não perder os dados e tente de novo.');
+      }).catch(() => setErro('Erro ao salvar nesta máquina. Exporte o JSON para não perder os dados e tente de novo.'));
     }
     // Na web nada é gravado (ver carregamento): estado só em memória.
   }, [estado, carregado]);
@@ -195,7 +196,7 @@ export default function App() {
     const texto = await arquivo.text();
     const importado = importarJSON(texto);
     if (!importado) {
-      setAviso('Arquivo inválido: esperado o JSON exportado pelo Material Certo.');
+      setErro('Erro de importação: arquivo inválido — esperado o JSON exportado pelo Material Certo. Confira o arquivo e tente de novo.');
       return;
     }
     if (!window.confirm('Importar substitui TODOS os dados atuais. Exporte o JSON antes se quiser guardar. Continuar?')) return;
@@ -259,9 +260,13 @@ export default function App() {
         </div>
       </section>
 
-      {aviso && (
-        <p className="aviso nao-imprimir" role="status">{aviso}</p>
+      {!carregado && (
+        <p className="aviso nao-imprimir" role="status" aria-live="polite">Carregando sua lista salva nesta máquina…</p>
       )}
+      {erro && (
+        <p className="aviso nao-imprimir" role="alert">{erro} <button type="button" onClick={() => setErro('')}>Entendi</button></p>
+      )}
+      {aviso && <p className="aviso nao-imprimir" role="status">{aviso}</p>}
 
       <nav className="abas nao-imprimir" aria-label="Filhos">
         {estado.filhos.map((f) => (
@@ -381,6 +386,7 @@ export default function App() {
           <p>Pesquise e cadastre o preço do mesmo item em duas ou mais lojas para comparar. Na demonstração, os preços são <strong>exemplos rotulados</strong>, não preços reais.</p>
         ) : (
           <>
+            <div className="tabela-wrap" tabIndex={0} role="region" aria-label="Tabela de comparação entre lojas (role para ver todas as colunas)">
             <table className="tabela">
               <thead>
                 <tr><th>Loja</th><th>Total nesta loja</th><th>Itens precificados</th><th>Faltam</th></tr>
@@ -396,6 +402,7 @@ export default function App() {
                 ))}
               </tbody>
             </table>
+            </div>
             <p>
               Cesta dividida (menor preço de cada item, onde estiver):{' '}
               <strong>{formatarBRL(comparacao.cestaDivididaCentavos)}</strong>

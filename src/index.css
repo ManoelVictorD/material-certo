@@ -1,8 +1,8 @@
 /* Material Certo — identidade própria: laranja-papelaria + marrom + creme.
    (Nunca navy/teal/âmbar — essa é a identidade da Armadaine, outro projeto.) */
 :root {
-  --laranja: #e8641c;
-  --laranja-escuro: #c24e10;
+  --laranja: #c24e10;
+  --laranja-escuro: #a63f0a;
   --marrom: #4a2c17;
   --marrom-claro: #7a4a28;
   --creme: #fdf6e9;
@@ -97,7 +97,8 @@ button.mini { padding: 2px 8px; font-size: 12px; margin-left: 10px; border-width
 .selo.ok { background: #e8f5e9; color: var(--verde); }
 .item-detalhe { color: #6d5744; margin: 10px 0 0; }
 .precos { margin: 12px 0 0; padding-left: 20px; line-height: 1.7; }
-.tabela { width: 100%; border-collapse: collapse; }
+.tabela-wrap { overflow-x: auto; max-width: 100%; }
+.tabela { width: 100%; min-width: 520px; border-collapse: collapse; }
 .tabela th, .tabela td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borda); }
 .tabela th { color: var(--marrom); background: var(--creme-2); }
 .tabela tr.melhor td { background: #fff3e0; font-weight: 700; }

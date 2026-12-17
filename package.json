@@ -88,7 +88,8 @@
     "test:fuzz": "vitest run --config vitest.fuzz.config.ts",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
-    "test:ui-elevacao": "node scripts/elevacao-ui.mjs"
+    "test:ui-elevacao": "node scripts/elevacao-ui.mjs",
+    "visual-check": "node scripts/visual-check.mjs"
   },
   "version": "1.0.0"
 }

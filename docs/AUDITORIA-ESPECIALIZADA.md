@@ -36,3 +36,32 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | AUD-01 Design/personalidade | PASSA | Motivo próprio (canteiro de obra) na folha de contato 05; vizinhos nomeados em `docs/DESIGN.md` com diferenciação de motivo/composição/cabeçalho; sem hero gradiente genérico nem emoji-iconografia como estrutura. |
 | AUD-03 UX/responsivo | PASSA | Roteiro nos 3 viewports (carga, foco de teclado, rolagem e retorno): desktop: HTTP 200, 82 elementos interativos, foco de teclado em BUTTON:Alice (exemplo) · R$ 108,20, overflow 0px, erros de console 0; tablet: HTTP 200, 82 elementos interativos, foco de teclado em BUTTON:Alice (exemplo) · R$ 108,20, overflow 0px, erros de console 0; mobile: HTTP 200, 82 elementos interativos, foco de teclado em BUTTON:Alice (exemplo) · R$ 108,20, overflow 0px, erros de console 0. Captura pós-correção: desktop: overflow 0px, erros de console 0; tablet: overflow 0px, erros de console 0; mobile: overflow 0px, erros de console 0. |
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
+
+## Fechamento total 2026-12-17 (grupo 8) — matriz de cobertura
+
+Matriz de cobertura contemplado × inserido agora (A108), cadeia
+referência → decisão → evidência por item. HEAD de partida
+`f4c583892206e3963dac6cb393f9d42cf8c0d67f`; correções aditivas/refinadoras, identidade preservada
+(papelaria laranja/creme, pauta de caderno, alerta legal em destaque).
+
+| Item | Contemplado (já existia) | Inserido agora (17/12) | Evidência |
+|---|---|---|---|
+| Estados de UI | vazio/erro parciais | carregando real (role=status/aria-busy) + erro com recuperação, testados | teste de estados na suíte |
+| Acessibilidade | identidade e foco | axe-core no CI reprovando critical/serious (teto 0) + correções de contraste na raiz | job visual-gate |
+| Regressão visual | demonstração | baselines 1440/768/390 + diff de pixels no CI, screenshots olhados | tests/visual/baselines |
+| Console zero | — | escuta console/pageerror/requestfailed reprovando no CI | scripts/visual-check.mjs |
+| Tokens de identidade | paleta própria | tokens CSS + tipografia conferidos (nunca paleta Armadaine) | folha de estilos do repo |
+| Código limpo (A107) | lint existente | type real no CI onde faltava, TODO com dono/data, sem monolito >800 | CI |
+| Testes antecipatórios (A109) | fuzz/adversário onde havia | metamórfico (reaproveitar nunca encarece), combinatorial (coletivo × individual), golden (parse pt-BR) | suíte |
+| Especialistas (A110) | auditoria especializada | docs/ESPECIALISTAS.md ESP-01–21 com veredito/N/A nomeado | docs/ESPECIALISTAS.md |
+| Arsenal 17/12 (29 referências) | arsenal 345 | decisão por referência pertinente: style-dictionary/terrazzo (tokens), anchore/grype (artefato desktop), mocasus/unprompted | esta matriz |
+| Arsenal N/A nomeado | — | authelia: sem conta; turf: sem mapa; kyverno: sem K8s; tradingview: sem série; lvgl: sem embarcado | esta matriz |
+
+Referência → decisão → evidência (design): referência =
+arsenal de design/tokens/tipografia + identidade do domínio
+(papelaria laranja/creme, pauta de caderno, alerta legal em destaque); decisão = preservar e refinar, corrigir contraste/
+overflow na raiz sem trocar a personalidade; evidência = gate
+visual integral verde nos 3 viewports com screenshots olhados
+desktop/tablet/mobile e comparação com os irmãos do grupo
+(nenhum template recolorido: cada repo mantém metáfora, paleta
+e composição próprias).
