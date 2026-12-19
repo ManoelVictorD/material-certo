@@ -70,6 +70,18 @@ function remetenteConfiavel(evento: Electron.IpcMainInvokeEvent): boolean {
   return isTrustedIpcSender(evento, janelaPrincipal?.webContents ?? null);
 }
 
+// Instancia unica (ESP-08): segunda abertura foca a janela existente;
+// duas instancias gravando o mesmo estado gerariam corrida e perda.
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    if (janelaPrincipal) {
+      if (janelaPrincipal.isMinimized()) janelaPrincipal.restore();
+      janelaPrincipal.focus();
+    }
+  });
+
 app.whenReady().then(() => {
   // Nenhuma permissão de dispositivo/mídia é concedida ao renderer.
   session.defaultSession.setPermissionRequestHandler((_wc, _permissao, callback) => callback(false));
@@ -140,3 +152,4 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
+}
