@@ -9,6 +9,10 @@ feita pelo aplicativo; dado de criança nunca sai da máquina.
 ▶ **Demonstração no navegador:** https://manoelvictord.github.io/material-certo/
 (família fictícia e preços de exemplo rotulados, ficam só no seu navegador)
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baselines/desktop-1440.png)
+
 ## A dor
 
 Todo janeiro a família recebe a lista da escola — uma para cada filho, em
