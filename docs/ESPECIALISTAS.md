@@ -29,7 +29,7 @@ seria NÃO PASSA do próprio especialista.
 | ESP-11 Segurança ofensiva | teste adversário/fuzz da superfície de entrada | entrada hostil recusada sem vazar dado | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
 | ESP-12 AppSec | OWASP ASVS aplicável + dependências auditadas | sem segredo no repo; CSP/headers onde há web | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
 | ESP-13 Privacidade/LGPD/IA Aplicada | minimização e finalidade declaradas | dado pessoal só onde a função exige, rotulado | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
-| ESP-14 QA | suíte completa + estados de UI testados | PASSA | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md). resolução ESP-14 2026-12-21: 5 linhas GAP da MATRIZ-TESTES fechadas (4 teste novo no CI, 0 evidência existente citada, 1 N/A por superfície); matriz sem GAP. |
+| ESP-14 QA | suíte completa + estados de UI testados | carregando/vazio/erro exercitados em teste automatizado | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
 | ESP-15 Performance | orçamento medido (bundle/tempo) sem regressão silenciosa | gate de performance do CI verde | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
 | ESP-16 Acessibilidade | WCAG 2.2 AA via axe + foco visível + reduced-motion | axe critical/serious = 0 nos 3 viewports | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
 | ESP-17 Código limpo | lint+format+type reais no CI (A107) | sem monolito >800; TODO com dono/data | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
@@ -44,3 +44,16 @@ seria NÃO PASSA do próprio especialista.
 - N/A por superfície inexistente nomeada: authelia: sem conta; turf: sem mapa; kyverno: sem K8s; tradingview: sem série; lvgl: sem embarcado.
 - Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) NÃO é referência aprovada e não foi usada.
 - Testes antecipatórios inseridos: metamórfico (reaproveitar nunca encarece), combinatorial (coletivo × individual), golden (parse pt-BR) (suíte do repo).
+
+## Resolução integral ESP-08 em 2026-12-21
+
+Ordem de Manoel: tudo integral, nada pela metade, gratuito sempre.
+Fechado nesta passada: interface por protocolo próprio
+`materialcertoapp://` com o fuse de privilégio extra de `file://`
+desligado e provado no binário empacotado nos 3 SOs, matriz
+Windows/macOS/Linux de build e fumaça no CI, alvos NSIS/portable,
+dmg/zip e AppImage/deb, release com SHA256SUMS, assinatura cosign
+keyless verificada, SBOM por SO e proveniência, macOS com
+assinatura ad-hoc. O que resta é só o impossível sem pagar,
+nomeado com fonte em `docs/DESKTOP.md`: Authenticode e
+notarização. Sem prazo escondido e sem PARCIAL disfarçado.

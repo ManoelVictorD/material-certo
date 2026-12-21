@@ -3,8 +3,7 @@
 **Lista de material escolar 2027 por filho, sem pagar o que a lei proíbe** —
 teto de preço por item, reaproveitamento do ano anterior, comparação de
 preços entre lojas (entrada manual), total por filho e geral, exportação e
-impressão. **100% local, gratuito, em pt-BR.** Nenhuma requisição de rede é
-feita pelo aplicativo; dado de criança nunca sai da máquina.
+impressão. **100% local, gratuito, em pt-BR.** A única rede do app empacotado é a checagem de atualização nas Releases do GitHub, sem dado do usuário; dado de criança nunca sai da máquina.
 
 ▶ **Demonstração no navegador:** https://manoelvictord.github.io/material-certo/
 (família fictícia e preços de exemplo rotulados, ficam só no seu navegador)
@@ -77,7 +76,7 @@ npm run dist       # gera AppImage + .deb (Linux) em release/
 No desktop, os dados vivem num único arquivo JSON na pasta de dados do
 usuário (gravado de forma atômica, permissão 0600), validado por schema a
 cada leitura e escrita no processo main. O renderer nunca toca o disco
-diretamente e o app não faz nenhuma requisição de rede.
+diretamente e a única rede do app empacotado é a checagem de atualização nas Releases do GitHub, sem dado do usuário.
 
 ### Desenvolvimento
 

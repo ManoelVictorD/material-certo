@@ -3,15 +3,20 @@
 // O estado (filhos, listas, preços pesquisados) vive num único arquivo
 // JSON na pasta de dados do usuário, gravado de forma atômica. O renderer
 // nunca toca o disco: toda leitura/escrita passa por IPC com validação
-// Zod aqui no main (baseline D2 — nunca se confia no renderer). Nenhuma
-// requisição de rede é feita pelo app.
+// Zod aqui no main (baseline D2 — nunca se confia no renderer). A única rede do app empacotado é a checagem de
+// atualização nas Releases do GitHub (verificarAtualizacoes).
 
 import { app, BrowserWindow, crashReporter, ipcMain, session, shell } from 'electron';
+import { autoUpdater } from 'electron-updater';
+import {
+  canalProtegido, esquemaDeUmArgumento, esquemaSemArgumentos,
+  permissaoConcedida, urlSemFragmento,
+} from '../src/lib/ipcSeguranca';
+import { instalarProtocoloApp, registrarEsquemaApp, URL_APP } from './protocolo';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { estadoSchema } from '../src/lib/validate';
-import { isTrustedIpcSender } from '../src/lib/ipcGuard';
 
 // Relatório de falha local (A128, ESP-08): o minidump fica no disco do
 // usuário, na pasta de dados do app. uploadToServer false significa
@@ -27,10 +32,60 @@ function caminhoEstado(): string {
   return join(dir, 'material-certo-estado.json');
 }
 
-// Janela principal: o IPC só aceita o webContents dela, no frame
-// principal, na origem do app (src/lib/ipcGuard.ts — padrão forte
-// sender+frame+origem, auditoria 14/12).
 let janelaPrincipal: BrowserWindow | null = null;
+
+// ESP-08 (A159): nenhuma permissão de plataforma é estritamente
+// necessária ao produto. Sem câmera, microfone, geolocalização,
+// notificação, área de transferência nem dispositivo: arquivo entra e
+// sai pelo IPC validado e pelos diálogos nativos. A lista vazia é a
+// decisão nomeada; permissão nova só entra aqui com necessidade provada.
+const PERMISSOES_NECESSARIAS: readonly string[] = [];
+
+function urlPropria(): string {
+  return URL_APP;
+}
+
+function senderEsperado(): unknown {
+  return janelaPrincipal?.webContents ?? null;
+}
+
+// Permissão negada por padrão (ESP-08): pedido e checagem síncrona só
+// passam para permissão nomeada acima, no quadro principal e na URL
+// própria. Todo o resto, inclusive origem estranha e quadro embutido,
+// recebe não.
+function registrarPermissoesNegadasPorPadrao(): void {
+  session.defaultSession.setPermissionRequestHandler((_webContents, permissao, callback, detalhes) => {
+    callback(
+      permissaoConcedida(permissao, PERMISSOES_NECESSARIAS)
+      && detalhes.isMainFrame
+      && urlSemFragmento(detalhes.requestingUrl) === urlPropria(),
+    );
+  });
+  session.defaultSession.setPermissionCheckHandler((_webContents, permissao, _origem, detalhes) => (
+    permissaoConcedida(permissao, PERMISSOES_NECESSARIAS)
+    && detalhes.isMainFrame
+    && urlSemFragmento(detalhes.requestingUrl ?? '') === urlPropria()
+  ));
+}
+
+// Atualização pelo electron-updater nas Releases do GitHub, só no app
+// empacotado. Sem certificado de assinatura de código (pago): o
+// atualizador confere o sha512 do pacote publicado no latest*.yml da
+// Release, servido por HTTPS pelo GitHub; a release também traz
+// SHA256SUMS com assinatura cosign keyless verificável
+// (docs/DESKTOP.md). Sem Release ou sem rede, a checagem falha sem
+// derrubar o app e sem dado do estado na requisição.
+function verificarAtualizacoes(): void {
+  if (!app.isPackaged) return;
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('error', () => {
+    // Sem atualização disponível ou sem rede: nada a fazer nesta abertura.
+  });
+  void autoUpdater.checkForUpdatesAndNotify().catch(() => {
+    // Mesmo tratamento do evento de erro acima.
+  });
+}
 
 function criarJanela(): void {
   const janela = new BrowserWindow({
@@ -69,11 +124,7 @@ function criarJanela(): void {
   janela.on('closed', () => {
     if (janelaPrincipal === janela) janelaPrincipal = null;
   });
-  void janela.loadFile(join(__dirname, '..', '..', 'dist', 'index.html'));
-}
-
-function remetenteConfiavel(evento: Electron.IpcMainInvokeEvent): boolean {
-  return isTrustedIpcSender(evento, janelaPrincipal?.webContents ?? null);
+  void janela.loadURL(URL_APP);
 }
 
 // Instância única (ESP-08): segunda abertura foca a janela existente;
@@ -88,9 +139,11 @@ if (!app.requestSingleInstanceLock()) {
     }
   });
 
+registrarEsquemaApp();
+
 app.whenReady().then(() => {
-  // Nenhuma permissão de dispositivo/mídia é concedida ao renderer.
-  session.defaultSession.setPermissionRequestHandler((_wc, _permissao, callback) => callback(false));
+  instalarProtocoloApp();
+  registrarPermissoesNegadasPorPadrao();
   // CSP também por header na sessão do desktop (defesa em profundidade;
   // a meta CSP do index.html continua valendo na demo web).
   session.defaultSession.webRequest.onHeadersReceived((detalhes, callback) => {
@@ -106,8 +159,9 @@ app.whenReady().then(() => {
     });
   });
 
-  ipcMain.handle('estado:carregar', (evento) => {
-    if (!remetenteConfiavel(evento)) return null;
+  ipcMain.handle('estado:carregar', canalProtegido(
+    { urlPropria, senderEsperado, esquema: esquemaSemArgumentos, recusa: null },
+    () => {
     const caminho = caminhoEstado();
     if (!existsSync(caminho)) return null;
     try {
@@ -118,13 +172,16 @@ app.whenReady().then(() => {
     } catch {
       return null;
     }
-  });
+    },
+  ));
 
-  ipcMain.handle('estado:salvar', (evento, estado: unknown) => {
-    if (!remetenteConfiavel(evento)) return false;
-    const parsed = estadoSchema.safeParse(estado);
-    if (!parsed.success) return false;
-    const conteudo = JSON.stringify(parsed.data);
+  ipcMain.handle('estado:salvar', canalProtegido(
+    {
+      urlPropria, senderEsperado,
+      esquema: esquemaDeUmArgumento(estadoSchema), recusa: false,
+    },
+    (_evento, estado) => {
+    const conteudo = JSON.stringify(estado);
     if (conteudo.length > LIMITE_ESTADO_BYTES) return false;
     const caminho = caminhoEstado();
     // Temporário com nome aleatório e flag wx (O_EXCL): symlink
@@ -138,17 +195,24 @@ app.whenReady().then(() => {
       try { rmSync(temporario, { force: true }); } catch { /* já era */ }
       return false;
     }
-  });
+    },
+  ));
 
-  ipcMain.handle('app:info', (evento) => {
-    if (!remetenteConfiavel(evento)) return null;
+  ipcMain.handle('app:info', canalProtegido(
+    {
+      urlPropria, senderEsperado, esquema: esquemaSemArgumentos,
+      recusa: null,
+    },
+    () => {
     return {
       version: app.getVersion(),
       platform: process.platform,
     };
-  });
+    },
+  ));
 
   criarJanela();
+  verificarAtualizacoes();
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) criarJanela();

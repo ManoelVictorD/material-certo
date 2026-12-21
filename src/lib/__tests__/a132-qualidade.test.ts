@@ -12,7 +12,6 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const INVENTARIO_API: string[] = [
  "PATH /",
- "PATH /dist/index.html",
  "PATH /urn/urn:lex:br:federal:lei:2013-11-26;12886"
 ];
 interface Contrato { bytes_min: number; tipo: string; chaves?: string[]; itens_min?: number; chaves_item?: string[]; colunas?: string[]; linhas_min?: number }
