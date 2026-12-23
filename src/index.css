@@ -125,3 +125,35 @@ section,article,.card,.cartao{border-radius:6px}
 button,.botao{border-radius:6px}
 header{border-bottom:4px solid #9a3412}
 table{display:block;max-width:100%;overflow-x:auto}
+
+/* ESP-16 (2026-12-23): modo de cores forcadas do sistema. Estado,
+   foco e selecao nunca dependem so de cor de fundo ou sombra:
+   borda, contorno e estilo de linha em cores do sistema. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  a { color: LinkText; }
+  button, input, select, textarea {
+    border: 1px solid ButtonText; color: ButtonText; background: Canvas;
+  }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText;
+  }
+  .cartao.destaque,
+  .cartao.alerta,
+  .aba.ativa,
+  .erro,
+  .selo.ok,
+  .selo.teto,
+  .selo.lei-selo {
+    border: 1px solid CanvasText; color: CanvasText; background: Canvas;
+    forced-color-adjust: auto;
+  }
+  .aba.ativa { outline: 2px solid Highlight; color: Highlight; }
+  .cartao.alerta { border-style: dashed; }
+  .selo.ok { outline: 1px solid Highlight; }
+  .selo.teto { border-style: dotted; }
+  [aria-current], [aria-selected="true"], [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  svg, canvas { forced-color-adjust: auto; }
+}
