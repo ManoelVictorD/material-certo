@@ -11,7 +11,7 @@ export function estadoDemo(): Estado {
         id: 'filho-demo-1',
         nome: 'Alice (exemplo)',
         escola: 'Escola Exemplo Central',
-        serie: '5º ano — 2027',
+        serie: '5º ano, 2027',
         orcamentoCentavos: 45000,
         itens: [
           {
@@ -56,7 +56,7 @@ export function estadoDemo(): Estado {
         id: 'filho-demo-2',
         nome: 'Bento (exemplo)',
         escola: 'Colégio Exemplo do Bairro',
-        serie: '2º ano — 2027',
+        serie: '2º ano, 2027',
         orcamentoCentavos: 30000,
         itens: [
           {

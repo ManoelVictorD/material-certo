@@ -468,17 +468,17 @@ export function exportarCSV(estado: Estado): string {
 
 /** Texto-resumo para colar no WhatsApp da família / levar à papelaria. */
 export function resumoTexto(estado: Estado): string {
-  const linhas: string[] = ['Material Certo — lista de material escolar 2027'];
+  const linhas: string[] = ['Material Certo, lista de material escolar 2027'];
   for (const filho of estado.filhos) {
     const r = resumoFilho(filho);
-    linhas.push('', `${filho.nome} (${filho.serie} — ${filho.escola}): ${formatarBRL(r.totalCentavos)}`);
+    linhas.push('', `${filho.nome} (${filho.serie}, ${filho.escola}): ${formatarBRL(r.totalCentavos)}`);
     for (const item of filho.itens) {
       if (item.status === 'contestado') {
         linhas.push(`  [riscado/contestado] ${item.nome}`);
       } else if (qtdComprar(item) > 0) {
         const menor = menorPreco(item);
         linhas.push(
-          `  ${qtdComprar(item)}x ${item.nome}${menor ? ` — ${formatarBRL(menor.precoCentavos)} (${menor.loja})` : ' — sem preço pesquisado'}`,
+          `  ${qtdComprar(item)}x ${item.nome}${menor ? `, ${formatarBRL(menor.precoCentavos)} (${menor.loja})` : ', sem preço pesquisado'}`,
         );
       } else {
         linhas.push(`  [reaproveitado] ${item.nome}`);

@@ -159,7 +159,7 @@ export default function App() {
     setNovoItem({ nome: '', qtd: '1', teto: '' });
     setAviso(
       detectarColetivo(item.nome).coletivo
-        ? 'Item adicionado — atenção: ele parece material de uso coletivo (Lei 12.886/2013).'
+        ? 'Item adicionado, atenção: ele parece material de uso coletivo (Lei 12.886/2013).'
         : 'Item adicionado.',
     );
   }
@@ -188,7 +188,7 @@ export default function App() {
     const coletivos = aceitos.filter((i) => detectarColetivo(i.nome).coletivo).length;
     setAviso(
       `${aceitos.length} item(ns) importado(s) para ${filho.nome}` +
-        (coletivos > 0 ? ` — ${coletivos} sinalizado(s) como possível uso coletivo.` : '.'),
+        (coletivos > 0 ? `, ${coletivos} sinalizado(s) como possível uso coletivo.` : '.'),
     );
   }
 
@@ -196,7 +196,7 @@ export default function App() {
     const texto = await arquivo.text();
     const importado = importarJSON(texto);
     if (!importado) {
-      setErro('Erro de importação: arquivo inválido — esperado o JSON exportado pelo Material Certo. Confira o arquivo e tente de novo.');
+      setErro('Erro de importação: arquivo inválido, esperado o JSON exportado pelo Material Certo. Confira o arquivo e tente de novo.');
       return;
     }
     if (!window.confirm('Importar substitui TODOS os dados atuais. Exporte o JSON antes se quiser guardar. Continuar?')) return;
@@ -217,7 +217,7 @@ export default function App() {
         <div>
           <h1>Material Certo</h1>
           <p>
-            Lista de material escolar <strong>2027</strong> por filho — teto de preço por item,
+            Lista de material escolar <strong>2027</strong> por filho, teto de preço por item,
             reaproveitamento do ano anterior, comparação entre lojas e alerta de material de uso
             coletivo. <strong>Tudo local:</strong> dado de criança nunca sai desta máquina.
           </p>
@@ -225,10 +225,10 @@ export default function App() {
       </header>
 
       <section className="lei nao-imprimir" aria-label="Lei do material de uso coletivo">
-        <strong>Lei nº 12.886, de 26 de novembro de 2013</strong> — é nula a cláusula que obrigue a
+        <strong>Lei nº 12.886, de 26 de novembro de 2013</strong>, é nula a cláusula que obrigue a
         família a pagar adicional ou fornecer <em>material escolar de uso coletivo</em> (o custo já
         deve estar na anuidade/semestralidade). O app sinaliza itens que parecem de uso coletivo
-        para você riscar/contestar — a decisão final é sua e, em dúvida, do Procon.{' '}
+        para você riscar/contestar, a decisão final é sua e, em dúvida, do Procon.{' '}
         <a href={URL_LEI} target="_blank" rel="noreferrer">Texto da lei (LexML)</a>
       </section>
 
@@ -246,7 +246,7 @@ export default function App() {
         <div className="cartao alerta">
           <span>Possível uso coletivo</span>
           <strong>{geral.itensColetivosSinalizados}</strong>
-          <small>item(ns) sinalizado(s) — riscar/contestar</small>
+          <small>item(ns) sinalizado(s), riscar/contestar</small>
         </div>
         <div className="cartao">
           <span>Economia reaproveitando</span>
@@ -297,7 +297,7 @@ export default function App() {
             <div className="cabecalho-filho">
               <div>
                 <h2>{filho.nome}</h2>
-                <p>{filho.serie} — {filho.escola || 'escola não informada'}</p>
+                <p>{filho.serie}, {filho.escola || 'escola não informada'}</p>
               </div>
               <div className="total-filho">
                 <span>Total deste filho</span>
@@ -305,7 +305,7 @@ export default function App() {
                 {filho.orcamentoCentavos !== null && (
                   <small className={resumo.acimaDoOrcamento ? 'erro' : ''}>
                     orçamento {formatarBRL(filho.orcamentoCentavos)}
-                    {resumo.acimaDoOrcamento ? ' — acima do orçamento!' : ''}
+                    {resumo.acimaDoOrcamento ? ', acima do orçamento!' : ''}
                   </small>
                 )}
               </div>
@@ -349,7 +349,7 @@ export default function App() {
               <button type="button" className="primario" onClick={adicionarItem}>Adicionar item</button>
             </div>
             <label className="bloco">
-              Ou cole a lista da escola (uma linha por item — ex.: “2x caderno”, “cola branca - 2”)
+              Ou cole a lista da escola (uma linha por item, ex.: “2x caderno”, “cola branca - 2”)
               <textarea
                 rows={4}
                 value={listaColada}
@@ -407,7 +407,7 @@ export default function App() {
               Cesta dividida (menor preço de cada item, onde estiver):{' '}
               <strong>{formatarBRL(comparacao.cestaDivididaCentavos)}</strong>
               {comparacao.lojaCompletaMaisBarata && (
-                <> — economia de <strong>{formatarBRL(comparacao.economiaCestaDivididaCentavos)}</strong> vs. comprar tudo na loja completa mais barata ({comparacao.lojaCompletaMaisBarata.loja}).</>
+                <>, economia de <strong>{formatarBRL(comparacao.economiaCestaDivididaCentavos)}</strong> vs. comprar tudo na loja completa mais barata ({comparacao.lojaCompletaMaisBarata.loja}).</>
               )}
             </p>
           </>
@@ -425,7 +425,7 @@ export default function App() {
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(resumoTexto(estado));
-                setAviso('Resumo copiado — cole onde quiser (WhatsApp da família, notas…).');
+                setAviso('Resumo copiado, cole onde quiser (WhatsApp da família, notas…).');
               } catch {
                 setAviso('Não foi possível copiar automaticamente neste navegador.');
               }
@@ -461,13 +461,12 @@ export default function App() {
         <p className="nota">
           Privacidade: sem conta, sem nuvem, sem analytics. No desktop os dados ficam num arquivo
           local; na web nada fica salvo no navegador (exporte o JSON ou use o app desktop).
-          Preços são sempre entrada sua —
-          os da demonstração são exemplos rotulados.
+          Preços são sempre entrada sua, os da demonstração são exemplos rotulados.
         </p>
       </section>
 
       <footer className="rodape">
-        Material Certo — feito para a família brasileira não pagar material de uso coletivo nem
+        Material Certo, feito para a família brasileira não pagar material de uso coletivo nem
         estourar o orçamento da volta às aulas. Lei nº 12.886/2013 (26/11/2013).
       </footer>
     </div>
@@ -514,14 +513,14 @@ function CartaoItem({
       </div>
       <div className="selos">
         {alertas.includes('coletivo') && (
-          <span className="selo lei-selo">⚠ possível uso coletivo ({coletivo.categoria}) — Lei 12.886/2013</span>
+          <span className="selo lei-selo">⚠ possível uso coletivo ({coletivo.categoria}), Lei 12.886/2013</span>
         )}
         {alertas.includes('acima-do-teto') && item.tetoCentavos !== null && (
           <span className="selo teto">acima do teto de {formatarBRL(item.tetoCentavos)}</span>
         )}
         {alertas.includes('sem-preco') && <span className="selo">sem preço pesquisado</span>}
-        {alertas.includes('reaproveitado-total') && <span className="selo ok">reaproveitado do ano anterior — não comprar</span>}
-        {riscado && <span className="selo ok">riscado/contestado — fora do total</span>}
+        {alertas.includes('reaproveitado-total') && <span className="selo ok">reaproveitado do ano anterior, não comprar</span>}
+        {riscado && <span className="selo ok">riscado/contestado, fora do total</span>}
         {item.status === 'comprado' && <span className="selo ok">comprado</span>}
       </div>
       <p className="item-detalhe">
@@ -590,7 +589,7 @@ function CartaoItem({
         {alertas.includes('coletivo') && (
           <>
             <button type="button" className="primario"
-              onClick={() => { onChange((i) => ({ ...i, status: 'contestado' })); onAviso(`${item.nome} riscado/contestado — fora do total. Guarde a lista da escola como prova.`); }}>
+              onClick={() => { onChange((i) => ({ ...i, status: 'contestado' })); onAviso(`${item.nome} riscado/contestado, fora do total. Guarde a lista da escola como prova.`); }}>
               Riscar / contestar
             </button>
             <button type="button"
