@@ -20,7 +20,7 @@ describe('App (demonstração)', () => {
     const botoes = await screen.findAllByRole('button', { name: 'Riscar / contestar' });
     expect(botoes.length).toBeGreaterThan(0);
     fireEvent.click(botoes[0]);
-    expect((await screen.findAllByText(/riscado\/contestado,  fora do total/)).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(/riscado\/contestado, fora do total/)).length).toBeGreaterThan(0);
   });
 
   it('importa lista colada e sinaliza coletivo', async () => {
