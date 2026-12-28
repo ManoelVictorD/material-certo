@@ -79,3 +79,9 @@ pago está nomeado no fim, com a fonte, sem fingimento.
   https://developer.apple.com/programs/enroll/ ), para emitir o
   certificado Developer ID e notarizar. Sem isso não há
   notarização; vale a assinatura ad-hoc descrita acima.
+
+## Fuses e abertura externa, registro de 2026-12-28, ESP-08 e ESP-11
+
+Os fuses enableNodeOptionsEnvironmentVariable e enableNodeCliInspectArguments ficam desligados na configuração build.electronFuses do package.json, junto de runAsNode desligado, integridade do asar ligada, carregamento só do asar e privilégio extra de protocolo de arquivo desligado. A trava é dupla: teste da suíte relê a configuração de empacotamento a cada execução, e o CI confere o fuse wire gravado no binário empacotado de cada sistema.
+
+Abertura de endereço externo segue lista permitida exata de esquema, hospedeiro e caminho, só o repositório do projeto e o texto da Lei 12.886/2013 no LexML; destino estranho é recusado em teste, sem normalização para outro destino.

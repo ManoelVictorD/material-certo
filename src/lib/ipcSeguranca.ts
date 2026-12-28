@@ -145,3 +145,56 @@ export function canalProtegido<A extends unknown[], R>(
     return handler(evento, ...(argumentosValidados as A));
   };
 }
+
+
+/**
+ * Endereço externo que o desktop pode abrir no navegador do sistema
+ * (ESP-11, 2026-12-28, OWASP WSTG-CLNT-04): lista permitida exata de
+ * esquema, hospedeiro e caminho. Destino estranho, subdomínio
+ * parecido, esquema diferente e endereço inválido são recusados, e
+ * nada é normalizado para um destino que quem clicou não pediu.
+ */
+export function urlExternaPermitida(url: string): boolean {
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'https:' || u.username !== '' || u.password !== '') {
+      return false;
+    }
+    if (
+      u.hostname === 'github.com' &&
+      (u.pathname === '/ManoelVictorD/material-certo' ||
+        u.pathname.startsWith('/ManoelVictorD/material-certo/'))
+    ) {
+      return true;
+    }
+    return (
+      u.hostname === 'www.lexml.gov.br' &&
+      u.pathname === '/urn/urn:lex:br:federal:lei:2013-11-26;12886'
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Trava de encerramento do desktop (ESP-10, 2026-12-28): quando o
+ * fechamento do aplicativo começa, nenhuma gravação nova de estado
+ * é aceita pelo IPC. A gravação síncrona e atômica já em curso
+ * termina antes, porque ela roda inteira numa chamada só.
+ */
+export interface TravaEncerramento {
+  iniciarFechamento: () => void;
+  fechando: () => boolean;
+  podeGravarEstado: () => boolean;
+}
+
+export function criarTravaEncerramento(): TravaEncerramento {
+  let fechando = false;
+  return {
+    iniciarFechamento: () => {
+      fechando = true;
+    },
+    fechando: () => fechando,
+    podeGravarEstado: () => !fechando,
+  };
+}

@@ -9,8 +9,9 @@
 import { app, BrowserWindow, crashReporter, ipcMain, session, shell } from 'electron';
 import { autoUpdater } from 'electron-updater';
 import {
-  canalProtegido, esquemaDeUmArgumento, esquemaSemArgumentos,
-  permissaoConcedida, urlSemFragmento,
+  canalProtegido, criarTravaEncerramento, esquemaDeUmArgumento,
+  esquemaSemArgumentos, permissaoConcedida, urlExternaPermitida,
+  urlSemFragmento,
 } from '../src/lib/ipcSeguranca';
 import { instalarProtocoloApp, registrarEsquemaApp, URL_APP } from './protocolo';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -33,6 +34,13 @@ function caminhoEstado(): string {
 }
 
 let janelaPrincipal: BrowserWindow | null = null;
+
+// ESP-10 (2026-12-28): ao começar o fechamento, nenhuma gravação
+// nova de estado entra pelo IPC.
+const travaEncerramento = criarTravaEncerramento();
+app.on('before-quit', () => {
+  travaEncerramento.iniciarFechamento();
+});
 
 // ESP-08 (A159): nenhuma permissão de plataforma é estritamente
 // necessária ao produto. Sem câmera, microfone, geolocalização,
@@ -107,16 +115,9 @@ function criarJanela(): void {
   // Nunca navegar para fora nem abrir janela nova a partir do renderer.
   janela.webContents.on('will-navigate', (evento) => evento.preventDefault());
   janela.webContents.setWindowOpenHandler(({ url }) => {
-    // Parse de URL com host+path exatos (prefixo de string não basta).
-    try {
-      const u = new URL(url);
-      const permitido =
-        (u.protocol === 'https:' && u.hostname === 'github.com' &&
-          u.pathname.startsWith('/ManoelVictorD/material-certo')) ||
-        (u.protocol === 'https:' && u.hostname === 'www.lexml.gov.br' &&
-          u.pathname === '/urn/urn:lex:br:federal:lei:2013-11-26;12886');
-      if (permitido) void shell.openExternal(u.toString());
-    } catch { /* URL inválida: nega */ }
+    // ESP-11 (2026-12-28): só a lista permitida exata abre fora;
+    // destino estranho é recusado sem normalização.
+    if (urlExternaPermitida(url)) void shell.openExternal(url);
     return { action: 'deny' };
   });
 
@@ -181,6 +182,7 @@ app.whenReady().then(() => {
       esquema: esquemaDeUmArgumento(estadoSchema), recusa: false,
     },
     (_evento, estado) => {
+    if (!travaEncerramento.podeGravarEstado()) return false;
     const conteudo = JSON.stringify(estado);
     if (conteudo.length > LIMITE_ESTADO_BYTES) return false;
     const caminho = caminhoEstado();

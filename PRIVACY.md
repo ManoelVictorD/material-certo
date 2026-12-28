@@ -13,3 +13,11 @@
   usuário configurar explicitamente.
 - **Direitos:** apagar os dados locais do navegador encerra o
   tratamento local; dúvidas pelo canal do SECURITY.md.
+
+## Encarregado pelo tratamento, artigo 41 da LGPD, registro de 2026-12-28
+
+O fluxo real deste aplicativo é lista de material por filho guardada na própria máquina: nome da criança, escola, série, itens e preços pesquisados ficam no arquivo de estado local do aplicativo desktop ou no armazenamento do navegador na demonstração web. A única rede do aplicativo empacotado é a checagem de atualização nas Releases do GitHub, sem enviar a lista.
+
+Encarregado indicado para este repositório: o mantenedor do projeto, conta ManoelVictorD no GitHub, no papel de canal de comunicação com titulares e com a ANPD para este produto. Canal real já existente: issue pelos templates do repositório, conforme o SUPPORT.md, sem nome de criança, sem escola e sem lista real. Falha de segurança segue o canal privado do SECURITY.md.
+
+Apagar o estado local encerra o tratamento; o encarregado não tem cópia da lista para entregar, corrigir ou excluir.
