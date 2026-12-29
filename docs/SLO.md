@@ -13,3 +13,15 @@
 O processo principal do Electron é processo de longa duração e agora encerra com trava: ao começar o fechamento do aplicativo, novas gravações de estado pelo IPC são recusadas, a gravação síncrona e atômica já em curso termina antes, e nenhuma escrita nova começa depois do sinal de saída. Fechar todas as janelas continua encerrando o aplicativo fora do macOS, como antes.
 
 Números próprios: estado limitado a 64 MB, gravação atômica por arquivo temporário com renomeação e nenhuma fila de escrita, então a drenagem é imediata e não precisa de prazo em segundos. Gatilho de revisão: se a gravação virar assíncrona ou ganhar sincronização, o fechamento passa a esperar a fila esvaziar com prazo declarado aqui.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-29)
+
+O chamado urgente é a lista que somar no total da família item de uso
+coletivo que a lei proíbe cobrar, ou que perder item já digitado ao
+fechar e reabrir o aplicativo. Urgência: a compra de material tem
+data de volta às aulas, e total errado sai do bolso da família na
+papelaria. Ação possível: corrigir a regra do item ou a gravação
+local, republicar e orientar a conferência da lista impressa. Impacto
+visível: o valor errado aparece no total por filho e na impressão.
+Comparação de preço desatualizada, digitada à mão, não chama ninguém:
+ela é entrada da família, não cálculo do aplicativo.

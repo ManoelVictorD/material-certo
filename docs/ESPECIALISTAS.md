@@ -73,3 +73,31 @@ Base relida no remoto antes da edição: `caa7341ef37e` (`caa7341ef37ece50b3fea1
 ## ESP-08 a ESP-14, passada de 2026-12-28, frente B
 
 Vereditos amarrados ao HEAD base `b78e348161d6880a1db22995bba0152de01a0641` relido no remoto antes da edição. ESP-08 PASSA: fuses nodeOptions e nodeCliInspect desligados na configuração de empacotamento do Electron, travados por teste que relê o package.json e pelo verificador de binário já existente no CI. ESP-09 N/A nomeado: nenhum firmware ou dispositivo, o produto é aplicativo desktop e demonstração web. ESP-10 PASSA: trava de encerramento recusa gravação nova de estado quando o fechamento começa, provada por teste. ESP-11 PASSA: abertura externa só para a lista permitida exata, com destino estranho recusado em teste. ESP-12 PASSA: docs/BUILD-CONFIG.md com a construção do desktop e achados triados. ESP-13 PASSA: encarregado do artigo 41 indicado no PRIVACY.md a partir da lista local por filho. ESP-14 PASSA: teste de lista de verificação sobre os alertas de item da lista escolar.
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | Registro |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Lista e impressão sem imagem de conteúdo |
+| ESP-16 título por vista | PASSA | Título descritivo da página conferido |
+| ESP-17 exceção não ignorada | PASSA | Espera de seletor da QA registra aviso |
+| ESP-18 ambiente documentado | PASSA | .env.example novo e proteção no .gitignore |
+| ESP-19 revisão de dependência | PASSA | Conferida no CI, severidade alta bloqueia |
+| ESP-20 alerta acionável | PASSA | Critério próprio no docs/SLO.md |
+| ESP-21 esquema de dados de modelo | N/A | Regra da lista escolar, sem modelo |
+
+A tela da lista, a comparação de preços e a impressão são texto e
+tabela: não há imagem de conteúdo no aplicativo para receber srcset
+e sizes (ESP-15). O título da página já diz lista de material
+escolar 2027 sem pagar uso coletivo, descritivo e único; as abas por
+filho são dado da família e não viram título, para nome de criança
+não parar na aba do navegador (ESP-16). A espera pelo seletor na QA
+visual, que descartava a falha, passou a registrar aviso nomeado
+antes das medições (ESP-17). Nasceu o .env.example com as variáveis
+das ferramentas de verificação e o .gitignore ganhou a proteção do
+.env com a exceção do exemplo (ESP-18). Revisão de dependência
+conferida no CI: pull request apenas, SHA completo e bloqueio em
+severidade alta (ESP-19). O critério de chamado do SLO trata do item
+coletivo somado no total e da lista perdida ao reabrir (ESP-20). O
+cálculo segue regra da lista e teto por item, sem treino nem
+inferência, logo sem esquema de modelo a validar (ESP-21).
