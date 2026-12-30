@@ -101,3 +101,7 @@ severidade alta (ESP-19). O critério de chamado do SLO trata do item
 coletivo somado no total e da lista perdida ao reabrir (ESP-20). O
 cálculo segue regra da lista e teto por item, sem treino nem
 inferência, logo sem esquema de modelo a validar (ESP-21).
+
+## ESP-01 Produto, passada de 30/12/2026
+
+Base relida no remoto antes da edição: `e9fdae7f8302` (`e9fdae7f8302d01f844a567ffd0133fd8af26a67`). Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: análise conjunta de escolha com atributos e níveis reais deste produto, perfis completos combinados, proibição declarada antes de montar os perfis, tarefa de escolha com opção de não escolher nenhum, hipótese registrada antes da coleta, amostra alvo declarada como estimativa, utilidades parciais e importância relativa só após a coleta, simulação só dentro dos níveis testados e decisão cruzada com custo e teste real de compra. Registro declarado NÃO executado e sem coleta até rodar; nenhum número, demanda, preferência ou preço inventado como fato. Vereditos existentes das demais disciplinas preservados sem alteração.
