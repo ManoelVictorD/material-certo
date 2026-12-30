@@ -120,8 +120,8 @@
   "name": "material-certo",
   "overrides": {
     "glob": "^14.0.6",
-    "minimatch": "^11.0.8",
-    "tar": "^8.1.9",
+    "minimatch": "^11.0.25",
+    "tar": "^8.2.1",
     "tinypool": "2.2.0",
     "qs": "^6.16.1",
     "plist": "^5.2.2",
