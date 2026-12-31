@@ -142,3 +142,32 @@ Hipótese declarada antes da coleta: a lista oficial com teto preenchido pesa ma
 Amostra alvo: estimativa de planejamento: 30 pessoas válidas do perfil acima, antes de ler qualquer utilidade. É estimativa de planejamento declarada como estimativa, não contagem de gente já ouvida.
 Leitura, só depois da coleta: utilidades parciais por nível de cada atributo e importância relativa de cada atributo calculadas das escolhas, com a incerteza declarada ao lado. Simulação de perfil novo só dentro dos níveis testados, nunca extrapolando nível que ninguém escolheu. A decisão final cruza utilidade e importância com custo de construir e manter cada nível e com teste real de compra, porque escolha declarada em tarefa não é compra.
 Registro: análise NÃO executada até 30/12/2026, sem coleta, sem respondente e sem utilidade calculada. Nenhum número de demanda, preferência ou preço é afirmado aqui. Quando a coleta rodar, amostra real, tarefas aplicadas, utilidades parciais, importância relativa, simulações dentro dos níveis testados e a decisão tomada entram nesta seção, e a hipótese acima é conferida contra o resultado.
+
+## Priorização MoSCoW por prazo fixo, 31/12/2026
+
+Prazo fechado nomeado: a versão da lista de material escolar pronta para a família usar na compra de janeiro, com lista por filho e total conferido, fechada em quatro semanas contadas da abertura do ciclo de entrega. A data desse marco não se move quando o trabalho aperta; quem cede é o escopo, rebaixando ou cortando requisito pelas categorias abaixo. Nenhuma data de cliente, demanda, usuário, métrica ou preço é afirmada aqui como fato: o marco é a entrega do próprio produto, e a classificação vale para esse prazo.
+
+Repartição do esforço do prazo: Must Have com 56 por cento, abaixo do teto de sessenta por cento; Should Have com 24 por cento; Could Have com 20 por cento, em torno de vinte por cento como contingência que absorve atraso sem tocar no núcleo. Must Have só entra quando, sem o item, a entrega perde o sentido ou fica ilegal, insegura ou inviável.
+
+### Must Have, sem o qual a entrega não sai neste prazo
+
+- alerta de item de uso coletivo na lista, com a base da Lei 12.886/2013 explicada em linguagem comum: sem esse alerta a família continua pagando o que a lei proíbe cobrar, e o produto perde a razão de existir.
+- teto de preço por item e total por filho e geral sempre visíveis durante a montagem da lista: sem teto e sem total o orçamento estoura no caixa da papelaria, que é a segunda dor registrada.
+- dado da criança guardado só na máquina da família, sem conta e sem envio para nuvem: lista por filho com nome e escola é dado sensível de menor; sair da máquina tornaria a entrega inaceitável.
+
+### Should Have, importante e cortável se o prazo apertar
+
+- marcação de reaproveitamento do ano anterior abatendo do total por filho: evita recomprar mochila e estojo em bom estado, mas a lista com teto já entrega a compra controlada.
+- comparação de preços entre lojas com entrada manual e total comparado: ajuda a escolher onde comprar, sem bloquear a montagem correta da lista.
+
+### Could Have, contingência em torno de vinte por cento do esforço
+
+- importação da lista da escola colando o texto, uma linha por item, com conferência antes de salvar: poupa digitação em lista longa e entra na folga de contingência se o prazo permitir.
+- exportação e impressão da lista final por filho: facilita levar à papelaria, embora a tela já sustente a compra.
+
+### Won't Have this time, exclusão registrada para este prazo
+
+- compra dentro do aplicativo ou parceria comercial com papelaria nomeada: exclusão registrada para este prazo: nenhuma parceria existe, e vender material dentro da ferramenta que fiscaliza a lista criaria conflito de interesse.
+- cadastro da família em nuvem com sincronização entre aparelhos: exclusão registrada para este prazo: sincronizar dado de criança contradiz o princípio local do produto e exige cuidado jurídico fora do ciclo.
+
+Chegando janeiro com item desejável atrasado, ele sai da entrega e a família recebe o núcleo no prazo, porque a data da compra não espera o escopo. Qualquer troca de categoria fica registrada e datada aqui, e exclusão registrada não volta por conversa solta.
