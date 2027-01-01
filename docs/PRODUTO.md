@@ -171,3 +171,43 @@ Repartição do esforço do prazo: Must Have com 56 por cento, abaixo do teto de
 - cadastro da família em nuvem com sincronização entre aparelhos: exclusão registrada para este prazo: sincronizar dado de criança contradiz o princípio local do produto e exige cuidado jurídico fora do ciclo.
 
 Chegando janeiro com item desejável atrasado, ele sai da entrega e a família recebe o núcleo no prazo, porque a data da compra não espera o escopo. Qualquer troca de categoria fica registrada e datada aqui, e exclusão registrada não volta por conversa solta.
+
+## Pontuação RICE e OKR, 01/01/2027
+
+### Pontuação RICE das iniciativas candidatas (A198)
+
+Janeiro não espera: a família recebe a lista, compara papelaria e decide o que contesta. As candidatas foram pontuadas para essa temporada curta de compra, em que economizar sem pagar item coletivo proibido vale mais que qualquer enfeite.
+
+Período nomeado: temporada de compra de janeiro. Alcance em famílias estimadas no cenário de planejamento da temporada: número declarado como estimativa de planejamento para comparar candidatas, nunca métrica de usuário, demanda ou receita afirmada como fato, porque não há medição de uso registrada neste documento. Impacto por pessoa na escala fixa de 3 maciço, 2 alto, 1 médio, 0,5 baixo e 0,25 mínimo. Confiança em 100, 80 ou 50 por cento conforme a evidência da estimativa. Esforço total de produto, design e engenharia em pessoas-mês, com mínimo de meio mês. Fórmula refeita em cada linha: pontuação igual a alcance vezes impacto vezes confiança, dividido pelo esforço.
+
+| Iniciativa candidata | Alcance estimado | Impacto | Confiança | Esforço em pessoas-mês | Pontuação RICE |
+|---|---|---|---|---|---|
+| lista final por filho pronta para imprimir com marcação de comprado e contestado | 900 | 1 | 80 por cento | 0,5 | 1440 |
+| alerta de uso coletivo com termos novos revisáveis pela família antes de contestar | 850 | 2 | 80 por cento | 1 | 1360 |
+| inventário de reaproveitamento guardado para a lista do ano seguinte | 600 | 1 | 80 por cento | 1 | 480 |
+| cesta mais barata dividida entre lojas, com total por loja e economia da divisão | 800 | 2 | 50 por cento | 2 | 400 |
+| importação da lista colada com conferência item a item antes de salvar | 700 | 1 | 80 por cento | 1,5 | 373,3 |
+
+Motivo de cada estimativa, na mesma ordem da tabela:
+
+- lista final por filho pronta para imprimir com marcação de comprado e contestado: papel na mão dentro da papelaria evita recomprar e esquecer item.
+- alerta de uso coletivo com termos novos revisáveis pela família antes de contestar: item coletivo disfarçado com nome novo é onde a cobrança proibida se esconde.
+- inventário de reaproveitamento guardado para a lista do ano seguinte: mochila e estojo em bom estado não voltam para a conta sem necessidade.
+- cesta mais barata dividida entre lojas, com total por loja e economia da divisão: comparar loja inteira perde para comprar cada item onde ele é mais barato.
+- importação da lista colada com conferência item a item antes de salvar: lista longa digitada à mão é onde nasce erro de quantidade e de preço.
+
+Ordenação resultante: 1º lista final por filho pronta para imprimir com marcação de comprado e contestado (1440); 2º alerta de uso coletivo com termos novos revisáveis pela família antes de contestar (1360); 3º inventário de reaproveitamento guardado para a lista do ano seguinte (480); 4º cesta mais barata dividida entre lojas, com total por loja e economia da divisão (400); 5º importação da lista colada com conferência item a item antes de salvar (373,3). Limiar de corte deste ciclo: pontuação de 470 ou mais entra no próximo ciclo, o que seleciona 3 de 5 candidatas; abaixo do limiar, a iniciativa fica na fila e só sobe com estimativa nova registrada. A ordem não é regra rígida diante de dependência obrigatória ou item indispensável: item fora da ordem exige motivo escrito e datado nesta seção, e a tabela é reavaliada quando qualquer estimativa mudar.
+
+### OKR do ciclo (A202)
+
+O ciclo é a temporada de janeiro, e o rumo é a família sair da papelaria sem pagar o que a lei proíbe e sem estourar o teto que ela mesma definiu. Dado de criança fora da máquina reprova tudo, mesmo com economia no caixa.
+
+Ciclo declarado: temporada de compra de janeiro de 2027. Objetivo qualitativo: família compra o material de janeiro sem pagar item coletivo proibido, sem estourar o teto e sem expor dado da criança.
+
+Resultados-chave mensuráveis, cada um com valor de partida verificável no estado atual do produto, meta do ciclo e evidência fácil de conferir. Nenhum cliente, demanda ou métrica de uso é inventado como fato: partida é o que o repositório mostra hoje, e meta é compromisso de produto, não promessa a terceiro.
+
+- Resultado-chave 1: cenários de família com total por filho e total geral conferidos ao centavo. Partida: lista por filho para vários filhos e várias escolas já existe. Meta: 3 cenários conferidos, com 1, 2 e 3 filhos, sem divergência de centavo. Evidência: cenários versionados com totais esperados executados em teste.
+- Resultado-chave 2: termos de uso coletivo classificados com falso positivo registrado e revisável. Partida: heurística cobre os casos clássicos, sem contagem publicada de termos. Meta: 40 termos classificados no conjunto de teste, com os falsos positivos nomeados. Evidência: conjunto de termos versionado e resultado da classificação.
+- Resultado-chave 3: envios de dado da criança para fora da máquina durante o uso completo. Partida: produto local, com única rede declarada na checagem de atualização sem dado do usuário. Meta: 0 envios de dado da criança em auditoria de rede da versão entregue. Evidência: registro da auditoria de rede amarrado à versão publicada.
+
+Conferência ao longo do ciclo registrada e datada nesta seção, sem transformar a lista em lista de tarefas: resultado-chave descreve resultado, não atividade. Ao fim do ciclo, nota de 0 a 1 por resultado a partir da evidência, com média em torno de 0,6 a 0,7 tratada como sinal de ambição saudável e nota cheia repetida tratada como meta pouco ambiciosa para o ciclo seguinte. A nota nunca avalia pessoa.
